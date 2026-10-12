@@ -1,0 +1,23 @@
+# Core data
+pandas>=2.2
+numpy>=1.26
+faker>=30
+duckdb>=1.1
+scikit-learn>=1.5
+
+# AI
+openai>=1.40
+pydantic>=2.7
+langgraph>=0.2
+chromadb>=0.5        # incident memory (falls back to a JSON store if not installed)
+langsmith>=0.1       # optional tracing
+sqlglot>=25          # SQL guardrails
+
+# App
+streamlit>=1.46      # st.badge needs 1.46+
+plotly>=5.20
+python-dotenv>=1.0
+
+# Integrations and tests
+mcp>=2.0             # MCP server (mcp_server.py)
+pytest>=8

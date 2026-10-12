@@ -1,0 +1,20 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    env:
+      SHBI_MOCK_LLM: "1"   # free, deterministic; switch to a real key in a separate job if you like
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit tests (masking, guardrails, agent)
+        run: pytest -q
+      - name: AI evals (accuracy, injection safety, privacy)
+        run: python -m evals.run_evals
