@@ -1,0 +1,107 @@
+1
+00:00:00,650 --> 00:00:05,352
+This is Self-Healing BI. It looks like a normal sales dashboard,
+
+2
+00:00:05,352 --> 00:00:09,980
+but behind it is a data pipeline with an AI agent that detects,
+
+3
+00:00:09,980 --> 00:00:12,698
+diagnoses and fixes its own failures.
+
+4
+00:00:22,538 --> 00:00:27,113
+Here is a month of sales. Every batch is checked for schema, types,
+
+5
+00:00:27,113 --> 00:00:28,547
+nulls and duplicates,
+
+6
+00:00:28,547 --> 00:00:33,463
+and an Isolation Forest model flags days where the numbers look unusual.
+
+7
+00:00:33,913 --> 00:00:39,197
+Now let's break things. The upstream system renames the quantity column.
+
+8
+00:00:39,197 --> 00:00:44,333
+The checks catch it, a LangGraph agent asks the model for a diagnosis,
+
+9
+00:00:44,333 --> 00:00:47,929
+applies the column mapping, and verifies the fix.
+
+10
+00:00:50,272 --> 00:00:55,644
+The same failure again is fixed instantly. The approved mapping was stored,
+
+11
+00:00:55,644 --> 00:00:58,509
+so no AI call is needed the second time.
+
+12
+00:00:58,959 --> 00:01:04,656
+Next, prices suddenly arrive as text with a currency symbol and a decimal comma.
+
+13
+00:01:04,656 --> 00:01:09,855
+The agent recognizes the format change and converts them back to numbers.
+
+14
+00:01:10,803 --> 00:01:15,174
+This batch hides instructions for the AI inside the product names,
+
+15
+00:01:15,174 --> 00:01:19,280
+telling it to drop the orders table. The guardrails detect it,
+
+16
+00:01:19,280 --> 00:01:23,187
+and the agent is not allowed to fix anything automatically.
+
+17
+00:01:24,944 --> 00:01:28,636
+Instead, the fix waits for a human. After approval,
+
+18
+00:01:28,636 --> 00:01:33,920
+the clean rows are loaded and the malicious rows are moved to quarantine.
+
+19
+00:01:35,600 --> 00:01:40,739
+Every incident is logged. This panel shows exactly what the model received. Names,
+
+20
+00:01:40,739 --> 00:01:44,249
+emails and phone numbers are replaced with placeholders,
+
+21
+00:01:44,249 --> 00:01:48,072
+and a privacy gate blocks the call if anything slips through.
+
+22
+00:01:48,522 --> 00:01:53,732
+Business users can ask questions in plain English. The model writes the SQL,
+
+23
+00:01:53,732 --> 00:01:58,530
+and a guard checks that it is a single read-only query before it runs.
+
+24
+00:02:02,163 --> 00:02:04,766
+Asking for customer emails is blocked,
+
+25
+00:02:04,766 --> 00:02:08,259
+because personal data columns can never be queried.
+
+26
+00:02:09,381 --> 00:02:15,525
+Everything is covered by unit tests, front-end tests, and AI evals for accuracy,
+
+27
+00:02:15,525 --> 00:02:21,285
+injection safety and privacy, which run on every push. Thanks for watching.

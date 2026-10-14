@@ -86,6 +86,9 @@ def ask(question: str) -> AskResult:
         res.blocked = f"AI request failed: {type(e).__name__}"
         return res
     res.explanation, res.chart = answer.explanation, answer.chart
+    if not answer.sql.strip():  # layer 1: the model itself refused (e.g. personal data requested)
+        res.blocked = f"The AI declined: {answer.explanation or 'not a safe analytics question'}"
+        return res
     try:
         res.sql = guard_sql(answer.sql)
     except UnsafeSQLError as e:

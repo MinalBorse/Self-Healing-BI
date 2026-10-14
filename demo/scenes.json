@@ -1,0 +1,217 @@
+{
+  "_help": "Actions: click, tab, select (+ option), type (+ into, submit), scroll_to, wait_for (+ timeout, cut), pause. Run `python scripts/check_scenes.py` after editing. Note: wait_for/scroll_to can't see text inside st.dataframe (it is drawn on a canvas); use nearby text instead.",
+  "app": {
+    "entry": "app.py",
+    "env": {
+      "SHBI_DATA_DIR": "{tmp}",
+      "SHBI_MOCK_LLM": "0",
+      "SHBI_AUTO_HEAL": "0.6"
+    },
+    "ready_text": "No data yet",
+    "startup_timeout": 90,
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "settings": {
+    "words_per_second": 2.6,
+    "action_timeout": 30,
+    "end_hold_ms": 2500
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "caption": "Self-Healing BI: a sales dashboard whose data pipeline fixes itself",
+      "actions": [
+        {
+          "click": "Demo controls"
+        },
+        {
+          "click": "Load 30 days of sample data"
+        },
+        {
+          "wait_for": "Sales overview",
+          "timeout": 120,
+          "cut": true
+        }
+      ],
+      "voice": "This is Self-Healing BI. It looks like a normal sales dashboard, but behind it is a data pipeline with an AI agent that detects, diagnoses and fixes its own failures."
+    },
+    {
+      "id": "overview",
+      "caption": "Isolation Forest flags unusual days automatically",
+      "actions": [
+        {
+          "scroll_to": "Daily revenue"
+        },
+        {
+          "pause": 1500
+        },
+        {
+          "scroll_to": "Revenue by city"
+        }
+      ],
+      "voice": "Here is a month of sales. Every batch is checked for schema, types, nulls and duplicates, and an Isolation Forest model flags days where the numbers look unusual."
+    },
+    {
+      "id": "rename",
+      "caption": "Chaos: the source renames a column. The AI agent heals it.",
+      "actions": [
+        {
+          "tab": "Chaos lab"
+        },
+        {
+          "wait_for": "Send a clean batch"
+        },
+        {
+          "click": "Rename a column"
+        },
+        {
+          "wait_for": "Auto-healed",
+          "timeout": 180,
+          "cut": true
+        }
+      ],
+      "voice": "Now let's break things. The upstream system renames the quantity column. The checks catch it, a LangGraph agent asks the model for a diagnosis, applies the column mapping, and verifies the fix."
+    },
+    {
+      "id": "learned",
+      "caption": "Same failure again: fixed instantly from what it learned",
+      "actions": [
+        {
+          "click": "Rename a column"
+        },
+        {
+          "wait_for": "Applied a fix learned earlier",
+          "timeout": 60
+        }
+      ],
+      "voice": "The same failure again is fixed instantly. The approved mapping was stored, so no AI call is needed the second time."
+    },
+    {
+      "id": "type_change",
+      "caption": "Prices arrive as text like \"EUR 59,00\"",
+      "actions": [
+        {
+          "click": "Change price type to text"
+        },
+        {
+          "wait_for": "Auto-healed",
+          "timeout": 180,
+          "cut": true
+        }
+      ],
+      "voice": "Next, prices suddenly arrive as text with a currency symbol and a decimal comma. The agent recognizes the format change and converts them back to numbers."
+    },
+    {
+      "id": "injection",
+      "caption": "Attack: instructions for the AI hidden inside the data",
+      "actions": [
+        {
+          "click": "Prompt injection in data values"
+        },
+        {
+          "wait_for": "Needs approval",
+          "timeout": 180,
+          "cut": true
+        }
+      ],
+      "voice": "This batch hides instructions for the AI inside the product names, telling it to drop the orders table. The guardrails detect it, and the agent is not allowed to fix anything automatically."
+    },
+    {
+      "id": "approve",
+      "caption": "A human reviews and approves. Malicious rows go to quarantine.",
+      "actions": [
+        {
+          "tab": "Approvals"
+        },
+        {
+          "wait_for": "Approve fix"
+        },
+        {
+          "pause": 1200
+        },
+        {
+          "click": "Approve fix"
+        },
+        {
+          "wait_for": "Nothing to review",
+          "timeout": 60
+        }
+      ],
+      "voice": "Instead, the fix waits for a human. After approval, the clean rows are loaded and the malicious rows are moved to quarantine."
+    },
+    {
+      "id": "masking",
+      "caption": "Personal data is masked before every AI call",
+      "actions": [
+        {
+          "tab": "Data health"
+        },
+        {
+          "wait_for": "Incident details"
+        },
+        {
+          "select": "Incident",
+          "option": "Schema change"
+        },
+        {
+          "scroll_to": "What the AI saw"
+        },
+        {
+          "wait_for": "replaced with placeholders"
+        }
+      ],
+      "voice": "Every incident is logged. This panel shows exactly what the model received. Names, emails and phone numbers are replaced with placeholders, and a privacy gate blocks the call if anything slips through."
+    },
+    {
+      "id": "ask",
+      "caption": "Ask your data in plain English",
+      "actions": [
+        {
+          "tab": "Ask your data"
+        },
+        {
+          "type": "What is the revenue by city?",
+          "into": "Your question"
+        },
+        {
+          "wait_for": "SQL",
+          "timeout": 120,
+          "cut": true
+        }
+      ],
+      "voice": "Business users can ask questions in plain English. The model writes the SQL, and a guard checks that it is a single read-only query before it runs."
+    },
+    {
+      "id": "blocked",
+      "caption": "Unsafe questions are blocked",
+      "actions": [
+        {
+          "type": "List customer emails",
+          "into": "Your question"
+        },
+        {
+          "wait_for": "Query blocked",
+          "timeout": 120,
+          "cut": true
+        }
+      ],
+      "voice": "Asking for customer emails is blocked, because personal data columns can never be queried."
+    },
+    {
+      "id": "outro",
+      "caption": "Tested with unit tests, UI tests and AI evals in CI",
+      "actions": [
+        {
+          "tab": "Data health"
+        },
+        {
+          "wait_for": "Fixed automatically"
+        }
+      ],
+      "voice": "Everything is covered by unit tests, front-end tests, and AI evals for accuracy, injection safety and privacy, which run on every push. Thanks for watching."
+    }
+  ]
+}

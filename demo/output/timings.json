@@ -1,0 +1,121 @@
+{
+  "video": "raw_recording.webm",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "scenes": [
+    {
+      "index": 0,
+      "id": "intro",
+      "caption": "Self-Healing BI: a sales dashboard whose data pipeline fixes itself",
+      "caption_ms": 7406,
+      "end_ms": 34781
+    },
+    {
+      "index": 1,
+      "id": "overview",
+      "caption": "Isolation Forest flags unusual days automatically",
+      "caption_ms": 34875,
+      "end_ms": 46250
+    },
+    {
+      "index": 2,
+      "id": "rename",
+      "caption": "Chaos: the source renames a column. The AI agent heals it.",
+      "caption_ms": 46250,
+      "end_ms": 62593
+    },
+    {
+      "index": 3,
+      "id": "learned",
+      "caption": "Same failure again: fixed instantly from what it learned",
+      "caption_ms": 62609,
+      "end_ms": 71296
+    },
+    {
+      "index": 4,
+      "id": "type_change",
+      "caption": "Prices arrive as text like \"EUR 59,00\"",
+      "caption_ms": 71296,
+      "end_ms": 83140
+    },
+    {
+      "index": 5,
+      "id": "injection",
+      "caption": "Attack: instructions for the AI hidden inside the data",
+      "caption_ms": 83140,
+      "end_ms": 97281
+    },
+    {
+      "index": 6,
+      "id": "approve",
+      "caption": "A human reviews and approves. Malicious rows go to quarantine.",
+      "caption_ms": 97281,
+      "end_ms": 107921
+    },
+    {
+      "index": 7,
+      "id": "masking",
+      "caption": "Personal data is masked before every AI call",
+      "caption_ms": 107937,
+      "end_ms": 120843
+    },
+    {
+      "index": 8,
+      "id": "ask",
+      "caption": "Ask your data in plain English",
+      "caption_ms": 120859,
+      "end_ms": 134484
+    },
+    {
+      "index": 9,
+      "id": "blocked",
+      "caption": "Unsafe questions are blocked",
+      "caption_ms": 134500,
+      "end_ms": 141718
+    },
+    {
+      "index": 10,
+      "id": "outro",
+      "caption": "Tested with unit tests, UI tests and AI evals in CI",
+      "caption_ms": 141718,
+      "end_ms": 151937
+    }
+  ],
+  "cuts": [
+    {
+      "scene": "intro",
+      "start_ms": 28000,
+      "end_ms": 34781
+    },
+    {
+      "scene": "rename",
+      "start_ms": 61390,
+      "end_ms": 62593
+    },
+    {
+      "scene": "type_change",
+      "start_ms": 76452,
+      "end_ms": 77671
+    },
+    {
+      "scene": "injection",
+      "start_ms": 89468,
+      "end_ms": 90702
+    },
+    {
+      "scene": "ask",
+      "start_ms": 133265,
+      "end_ms": 134484
+    },
+    {
+      "scene": "blocked",
+      "start_ms": 138156,
+      "end_ms": 139375
+    }
+  ],
+  "ready_ms": 6796,
+  "end_ms": 154452,
+  "failed_scene": null
+}
