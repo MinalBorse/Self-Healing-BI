@@ -4,6 +4,10 @@ A sales dashboard whose data pipeline detects, diagnoses and fixes its own failu
 
 Break the data on purpose (rename a column, change a type, hide instructions for the AI inside the data) and watch the pipeline respond: it heals what it safely can, quarantines bad rows, asks a human when unsure, and refuses to be manipulated.
 
+
+https://github.com/user-attachments/assets/c2344a5d-15c4-4004-98a2-52188a92b341
+
+
 ## Architecture
 
 ```mermaid
